@@ -3,8 +3,8 @@
   "rollupId": "vigil-pay-1",
   "chainId": "qorechain-diana",
   "asOf": {
-    "height": 11099054,
-    "time": "2026-12-01T17:14:17Z"
+    "height": 11105564,
+    "time": "2026-12-01T19:52:46Z"
   },
   "requests": 76,
   "live": {
@@ -34,8 +34,8 @@
     "verified": 61,
     "failed": [],
     "finalWithVerifiedAnchor": 61,
-    "attestedInSolidity": 25,
-    "highestAttested": 25,
+    "attestedInSolidity": 61,
+    "highestAttested": 61,
     "conflicts": 0
   },
   "fraud": {
@@ -442,10 +442,10 @@
       "source": "chain read 1 Dec 2026"
     },
     {
-      "value": "25",
+      "value": "61",
       "label": "anchors verified in Solidity",
-      "note": "recorded by SettlementReceiptVerifier through pqcVerify, through layer height 25; 0 conflicts",
-      "source": "EVIDENCE 62, 63, 80, 112, 125; chain read 1 Dec 2026"
+      "note": "recorded by SettlementReceiptVerifier through pqcVerify, through layer height 61; 0 conflicts",
+      "source": "EVIDENCE 62, 63, 80, 112, 125, 189; chain read 1 Dec 2026"
     },
     {
       "value": "1 block",

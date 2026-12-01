@@ -1,35 +1,35 @@
 {
   "ledger": {
     "file": "EVIDENCE.md",
-    "sha256": "f04f57f16e1b57d58cf199ed0565c842e7a56704773221a1894072218e53d8d4",
-    "rows": 180,
+    "sha256": "8af74fa308bd955af469baec59fa058ddf21bd40dd77f888a9a7875eb7587a58",
+    "rows": 190,
     "readOnlyRows": 14
   },
   "chain": {
     "network": "qorechain-diana",
     "rest": "https://api-testnet.qore.host",
     "evmRpc": "https://evm-testnet.qore.host",
-    "tipHeight": 11099121,
-    "tipTime": "2026-12-01T17:15:55.787940370Z"
+    "tipHeight": 11105641,
+    "tipTime": "2026-12-01T19:54:38.624997049Z"
   },
   "run": {
-    "firstRead": "2026-12-01T17:15:57.470Z",
-    "lastRead": "2026-12-01T17:19:19.997Z",
+    "firstRead": "2026-12-01T19:54:39.196Z",
+    "lastRead": "2026-12-01T19:58:31.007Z",
     "minGapMs": 1000,
-    "requests": 181,
+    "requests": 191,
     "reusedFromCache": 0
   },
   "summary": {
-    "rows": 180,
-    "verified": 180,
+    "rows": 190,
+    "verified": 190,
     "mismatch": 0,
     "not found": 0,
     "error": 0,
     "claimsListed": 123,
-    "checks": 887,
-    "checksPassed": 887
+    "checks": 917,
+    "checksPassed": 917
   },
-  "headline": "180 of 180 rows re-verified at height 11,099,121 (1 Dec 2026, 17:15 UTC), as the node reports",
+  "headline": "190 of 190 rows re-verified at height 11,105,641 (1 Dec 2026, 19:54 UTC), as the node reports",
   "rows": [
     {
       "n": 1,
@@ -6072,6 +6072,246 @@
           "what": "height",
           "ok": true,
           "expected": "11087164"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (code 0)"
+        }
+      ]
+    },
+    {
+      "n": 181,
+      "kind": "native",
+      "hash": "533AC0464B3B7CBE83E4CBA63D3241B4B9C169CD7D6AF5759BE6C53AF6122894",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11102263"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (code 0)"
+        }
+      ]
+    },
+    {
+      "n": 182,
+      "kind": "native",
+      "hash": "D92D415E17B237277F2E4062EC21F391D27FCBBAA650F3F725F86941DF37BE60",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105342"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (code 0)"
+        }
+      ]
+    },
+    {
+      "n": 183,
+      "kind": "native",
+      "hash": "D70A13A6DFCF88431B537DDAEC9EDF377CCD489976F0434035E00FC0049E1B5E",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105356"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (code 0)"
+        }
+      ]
+    },
+    {
+      "n": 184,
+      "kind": "evm",
+      "hash": "0xf5ea5457ff547c1881b299ca8ba51aebdf18ea5ff7ab09c92bcdca42952e3c51",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105374"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (status 1)"
+        }
+      ]
+    },
+    {
+      "n": 185,
+      "kind": "evm",
+      "hash": "0xd6d002edd84b645a446b32b017d59d83ca7b45a6ddefc34214b4f9b8b71986f3",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105394"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (status 1)"
+        }
+      ]
+    },
+    {
+      "n": 186,
+      "kind": "evm",
+      "hash": "0x65023ec6c0575771f62141db27d8508ee28a8b85b163f22422a1800f77dcbed0",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105410"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (status 1)"
+        }
+      ]
+    },
+    {
+      "n": 187,
+      "kind": "evm",
+      "hash": "0x7b33319d9ad6743b69d3f5bc151e3da47de8e258f28dc77c5e4dabf4f3b5e9a4",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105425"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (status 1)"
+        }
+      ]
+    },
+    {
+      "n": 188,
+      "kind": "evm",
+      "hash": "0xb24fd5ca344e617d90f350fe1838d32637c3b7f2c4e5f9f8d1b6a75a477a39fe",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105443"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (status 1)"
+        }
+      ]
+    },
+    {
+      "n": 189,
+      "kind": "evm",
+      "hash": "0xebc010a289ac7be486445200652b618378e7486c7af459e3a032bc0ca20bdb66",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105460"
+        },
+        {
+          "what": "date (UTC)",
+          "ok": true,
+          "expected": "2026-12-01"
+        },
+        {
+          "what": "result",
+          "ok": true,
+          "expected": "succeeded (status 1)"
+        }
+      ]
+    },
+    {
+      "n": 190,
+      "kind": "native",
+      "hash": "37AE6FAA1E4D11A8E49BA9EDB40A568AB3E7E380CCAD0F929D570468ED243134",
+      "claimsListed": false,
+      "status": "verified",
+      "checks": [
+        {
+          "what": "height",
+          "ok": true,
+          "expected": "11105467"
         },
         {
           "what": "date (UTC)",

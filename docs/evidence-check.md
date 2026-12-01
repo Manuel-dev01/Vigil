@@ -1,24 +1,24 @@
 # Evidence check
 
-**180 of 180 rows re-verified at height 11,099,121 (1 Dec 2026, 17:15 UTC), as the node reports.** The 14 read-only checks are listed by command below.
+**190 of 190 rows re-verified at height 11,105,641 (1 Dec 2026, 19:54 UTC), as the node reports.** The 14 read-only checks are listed by command below.
 
-`pnpm evidence:check` (`scripts/evidence-check.ts`) read every numbered row of [EVIDENCE.md](https://github.com/Manuel-dev01/Vigil/blob/main/EVIDENCE.md) (sha256 `f04f57f16e1b57d5…`) back from the chain between 1 Dec 2026, 17:15 UTC and 17:19 UTC: `GET /cosmos/tx/v1beta1/txs/{hash}` on https://api-testnet.qore.host for native transactions and `eth_getTransactionReceipt` on https://evm-testnet.qore.host for EVM ones, one request at a time and at most one a second. No key, no transaction. Full results: [docs/evidence-check.json](https://github.com/Manuel-dev01/Vigil/blob/main/docs/evidence-check.json).
+`pnpm evidence:check` (`scripts/evidence-check.ts`) read every numbered row of [EVIDENCE.md](https://github.com/Manuel-dev01/Vigil/blob/main/EVIDENCE.md) (sha256 `8af74fa308bd955a…`) back from the chain between 1 Dec 2026, 19:54 UTC and 19:58 UTC: `GET /cosmos/tx/v1beta1/txs/{hash}` on https://api-testnet.qore.host for native transactions and `eth_getTransactionReceipt` on https://evm-testnet.qore.host for EVM ones, one request at a time and at most one a second. No key, no transaction. Full results: [docs/evidence-check.json](https://github.com/Manuel-dev01/Vigil/blob/main/docs/evidence-check.json).
 
 A row counts as re-verified when the node returns its transaction and:
 - its height is the row's, and so is its date (UTC) wherever the answer carries a time (an EVM receipt has one only in its logs, so rows 6, 60 and 83 get no date check);
 - it succeeded, or failed with the code the row records;
-- the events, logs, gas figures and fees listed for the row in `scripts/evidence/expect.ts` are there with the row's values (887 of 887 checks passed). A claim in a row's text that is not listed there is not checked.
+- the events, logs, gas figures and fees listed for the row in `scripts/evidence/expect.ts` are there with the row's values (917 of 917 checks passed). A claim in a row's text that is not listed there is not checked.
 
 It does not re-read chain state that changes over time (balances, bonds, contract records); each row's "How to re-verify" column has the command for that. It trusts the node to report the chain truthfully.
 
 | Result | Rows |
 |---|---|
-| verified | 1 to 180 |
+| verified | 1 to 190 |
 | mismatch | none |
 | not found | none |
 | error | none |
 
-Rows with no claims listed in `expect.ts`, so only the height, date and result were checked: 124 to 180.
+Rows with no claims listed in `expect.ts`, so only the height, date and result were checked: 124 to 190.
 
 ## Read-only checks (by command)
 
