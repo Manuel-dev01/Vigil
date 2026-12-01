@@ -423,7 +423,7 @@ export function buildStrip(s: Omit<Snapshot, "strip">): StripItem[] {
       value: String(s.anchors.attestedInSolidity),
       label: "anchors verified in Solidity",
       note: `recorded by SettlementReceiptVerifier through pqcVerify, through layer height ${s.anchors.highestAttested}; ${plural(s.anchors.conflicts, "conflict")}`,
-      source: `EVIDENCE 62, 63, 80, 112, 125; ${read}`,
+      source: `EVIDENCE 62, 63, 80, 112, 125, 189; ${read}`,
     },
     {
       value: ourFraud ? plural(ourFraud.blocksAfterBatch!, "block") : "not yet exercised",
@@ -521,7 +521,7 @@ export function renderMarkdown(s: Snapshot): string {
     `| Anchors on chain | ${a.onChain} |`,
     `| Anchors whose ML-DSA-87 signature verifies | ${a.verified} of ${a.onChain}${a.failed.length ? ` (failed: layer heights ${a.failed.join(", ")})` : ""}. Checked here with the RDK's \`verifySettlementReceipt\` (signature-only mode), against the creator's key as the node reports it |`,
     `| Final batches whose own anchor verifies and carries the batch's state root | ${a.finalWithVerifiedAnchor} |`,
-    `| Anchors verified and recorded in Solidity | ${a.attestedInSolidity}, through layer height ${a.highestAttested}, ${plural(a.conflicts, "conflict")} (\`SettlementReceiptVerifier\`, \`pqcVerify\`; EVIDENCE 62, 63, 80, 112, 125). Anyone can record newer ones with \`attest\` |`,
+    `| Anchors verified and recorded in Solidity | ${a.attestedInSolidity}, through layer height ${a.highestAttested}, ${plural(a.conflicts, "conflict")} (\`SettlementReceiptVerifier\`, \`pqcVerify\`; EVIDENCE 62, 63, 80, 112, 125, 189). Anyone can record newer ones with \`attest\` |`,
     "",
     "## Fraud caught",
     "",

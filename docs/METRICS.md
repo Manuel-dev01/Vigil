@@ -1,6 +1,6 @@
 # Vigil in numbers
 
-Read from `qorechain-diana` at block 11,099,054 (1 Dec 2026, 17:14 UTC) by [`scripts/metrics.ts`](../scripts/metrics.ts), with 76 read-only requests, about one a second. It reads the chain over its public REST and EVM endpoints and the committed inbox archive, [`data/inbox/vigil-pay-1.jsonl`](../data/inbox/vigil-pay-1.jsonl). The numbers are what the node reports; nothing here is signed by us. Re-run it with:
+Read from `qorechain-diana` at block 11,105,564 (1 Dec 2026, 19:52 UTC) by [`scripts/metrics.ts`](../scripts/metrics.ts), with 76 read-only requests, about one a second. It reads the chain over its public REST and EVM endpoints and the committed inbox archive, [`data/inbox/vigil-pay-1.jsonl`](../data/inbox/vigil-pay-1.jsonl). The numbers are what the node reports; nothing here is signed by us. Re-run it with:
 
 ```bash
 pnpm --filter @vigil/scripts metrics           # rewrites this file, docs/metrics.json and the README's numbers
@@ -24,7 +24,7 @@ pnpm --filter @vigil/scripts metrics --dry-run # prints the numbers and writes n
 | Anchors on chain | 61 |
 | Anchors whose ML-DSA-87 signature verifies | 61 of 61. Checked here with the RDK's `verifySettlementReceipt` (signature-only mode), against the creator's key as the node reports it |
 | Final batches whose own anchor verifies and carries the batch's state root | 61 |
-| Anchors verified and recorded in Solidity | 25, through layer height 25, 0 conflicts (`SettlementReceiptVerifier`, `pqcVerify`; EVIDENCE 62, 63, 80, 112, 125). Anyone can record newer ones with `attest` |
+| Anchors verified and recorded in Solidity | 61, through layer height 61, 0 conflicts (`SettlementReceiptVerifier`, `pqcVerify`; EVIDENCE 62, 63, 80, 112, 125, 189). Anyone can record newer ones with `attest` |
 
 ## Fraud caught
 

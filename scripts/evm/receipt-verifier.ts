@@ -12,10 +12,12 @@
  *                 replayed at another height must fail. Needs no key.
  *   plan          deployer balance, window and gas estimates
  *   open-window   deployer opens an unscoped window (contract creation needs one);
- *                 --scoped: a window that can only call the deployed verifier (for attest)
+ *                 --scoped: a window that can only call the deployed verifier (for attest);
+ *                 with --txs <1-8> and --cap <QOR, at most 1.5> for several attestMany calls
  *   deploy        CREATE SettlementReceiptVerifier(creator, "qorechain-diana", layer id)
  *   probe         spike S3b: CREATE BlockhashProbe, compare BLOCKHASH in a mined tx with CometBFT
- *   attest        attest anchors not yet recorded (--one <height> for a single attest() call)
+ *   attest        attest anchors not yet recorded (--one <height> for a single attest() call;
+ *                 --limit <n> for at most n of them in this attestMany, oldest first)
  *   close-window  deployer closes its window
  *   status        free: config, records, and a live check() of every anchor on the deployed contract
  *
@@ -223,15 +225,22 @@ switch (step) {
   }
   case "open-window": {
     // --scoped (attesting only): the window admits calls to the deployed verifier and nothing else, no
-    // contract creation, 2 txs, 0.25 QOR value+fee cap, 200 blocks.
+    // contract creation; by default 2 txs, 0.25 QOR value+fee cap, 200 blocks. --txs and --cap raise the
+    // count and the cap for a round of several attestMany calls (bounded: 8 txs, 1.5 QOR, 400 blocks).
     // Unscoped (deploying): contract creation is refused under a scoped window. Bounded by time, count and value.
     const scoped = args.includes("--scoped");
+    const txs = Number(opt("--txs") ?? 2);
+    const capQor = Number(opt("--cap") ?? 0.25);
+    if (!(Number.isInteger(txs) && txs >= 1 && txs <= 8)) throw new Error("--txs must be 1 to 8");
+    if (!(capQor > 0 && capQor <= 1.5)) throw new Error("--cap must be above 0 and at most 1.5 QOR");
+    const blocks = txs > 2 ? 400 : 200;
+    const capUqor = String(Math.round(capQor * 1_000_000));
     const msg = scoped
-      ? openEvmWindowMsg({ sender: deployer.cosmos, blocks: 200, maxTxs: 2, maxValue: "250000", allowedTargets: [deployed().address] })
+      ? openEvmWindowMsg({ sender: deployer.cosmos, blocks, maxTxs: txs, maxValue: capUqor, allowedTargets: [deployed().address] })
       : openEvmWindowMsg({ sender: deployer.cosmos, blocks: 600, maxTxs: 6, maxValue: "1500000" });
     console.log(
       scoped
-        ? `plan: MsgOpenEVMWindow from evm-deployer: scoped to ${deployed().address} only, 200 blocks (~5 min), 2 txs, 0.25 QOR value+fee cap`
+        ? `plan: MsgOpenEVMWindow from evm-deployer: scoped to ${deployed().address} only, ${blocks} blocks, ${txs} txs, ${capQor} QOR value+fee cap`
         : "plan: MsgOpenEVMWindow from evm-deployer: unscoped, 600 blocks (~20 min), 6 txs, 1.5 QOR value+fee cap",
     );
     if (!broadcast) break;
@@ -304,6 +313,13 @@ switch (step) {
       if (at === 0n) todo.push(a);
     }
     console.log(`${todo.length} anchors not yet attested: heights ${todo.map((a) => a.layerHeight).join(", ") || "none"}`);
+    const limit = opt("--limit");
+    if (limit !== undefined) {
+      const n = Number(limit);
+      if (!(Number.isInteger(n) && n >= 1)) throw new Error("--limit must be a positive integer");
+      todo.splice(n);
+      console.log(`this call: heights ${todo.map((a) => a.layerHeight).join(", ")}`);
+    }
     if (todo.length === 0) break;
     await sendEvm(`attestMany(${todo.length} anchors)`, { to: address, data: encodeFunctionData({ abi: V.abi, functionName: "attestMany", args: [todo] }) });
     break;
