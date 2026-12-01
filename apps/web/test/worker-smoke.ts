@@ -28,7 +28,8 @@ const fx = JSON.parse(readFileSync(join(here, "fixtures", "replay-vigil-pay-1.js
   executedTxs: TxResponse[];
 };
 const env = { chainId: fx.chainId, rollupId: fx.rollupId };
-const archive = parseArchive(readFileSync(join(here, "..", "..", "..", "data", "inbox", "vigil-pay-1.jsonl"), "utf8"), env);
+// The recorded fixture continues from entry 28, so take the committed archive's first 27 rows (it has grown since).
+const archive = parseArchive(readFileSync(join(here, "..", "..", "..", "data", "inbox", "vigil-pay-1.jsonl"), "utf8"), env).slice(0, 27);
 const input: ReplayInput = {
   env,
   entries: [...archive, ...fx.entries].map((e) => ({ sequence: e.sequence, height: e.height, poster: e.poster, payload: hexToBytes(e.payloadHex) })),
