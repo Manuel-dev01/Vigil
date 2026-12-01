@@ -143,10 +143,12 @@ Another team's exit service paid an instant exit from `vigil-pay-1` on 19 Nov ([
 
 ## For jurors: where the post-quantum checks are
 
+The fest page marks two of our network features, the Solidity PQC signature check and key status, as Declared rather than Verified: the site cannot verify those two automatically yet, so jurors check them by hand ([Builder FAQ](https://build.qorechain.io/faq), "Some items never turn Verified"). Each call is linked to its line below, with transactions that ran it on testnet.
+
 | Check | Code | On chain |
 |---|---|---|
-| `pqcKeyStatus` (registered ML-DSA-87 key, proof of possession) | `contracts/src/SettlementReceiptVerifier.sol:129`, `contracts/src/InstantExitVault.sol:192`, `contracts/src/PQGuardVault.sol:69` | EVIDENCE 62, 63, 80, 91, 104, 112 |
-| `pqcVerify` (ML-DSA-87, FIPS 204 pure, empty context) | `contracts/src/SettlementReceiptVerifier.sol:143`, `contracts/src/InstantExitVault.sol:285`, `contracts/src/PQGuardVault.sol:127` | EVIDENCE 62, 63, 80, 91, 104, 112; PQGuardVault's live check is the 17 Nov row under the numbered ones |
+| `pqcKeyStatus` (0x…0a02: registered ML-DSA-87 key, proof of possession) | [`SettlementReceiptVerifier.sol:129`](contracts/src/SettlementReceiptVerifier.sol#L129), [`InstantExitVault.sol:192`](contracts/src/InstantExitVault.sol#L192), [`PQGuardVault.sol:69`](contracts/src/PQGuardVault.sol#L69) | EVIDENCE [62](EVIDENCE.md#r62), [63](EVIDENCE.md#r63), [80](EVIDENCE.md#r80), [91](EVIDENCE.md#r91), [104](EVIDENCE.md#r104), [112](EVIDENCE.md#r112), and the 1 Dec round [184 to 189](EVIDENCE.md#r184) |
+| `pqcVerify` (0x…0a01: ML-DSA-87, FIPS 204 pure, empty context) | [`SettlementReceiptVerifier.sol:143`](contracts/src/SettlementReceiptVerifier.sol#L143), [`InstantExitVault.sol:285`](contracts/src/InstantExitVault.sol#L285), [`PQGuardVault.sol:127`](contracts/src/PQGuardVault.sol#L127) | EVIDENCE [62](EVIDENCE.md#r62), [63](EVIDENCE.md#r63), [80](EVIDENCE.md#r80), [91](EVIDENCE.md#r91), [104](EVIDENCE.md#r104), [112](EVIDENCE.md#r112), [184 to 189](EVIDENCE.md#r184), and every instant exit's `front()` since (e.g. [158](EVIDENCE.md#r158), [173](EVIDENCE.md#r173)); PQGuardVault's live check is the 17 Nov row under the numbered ones |
 | Hybrid secp256k1 + ML-DSA-87 transactions | `packages/keel/src/chain.ts`, `packages/qledger-watchtower/src/challenger.ts` | `pqc_hybrid_verify` `verified` on every operator tx, e.g. EVIDENCE 97, 106 |
 | PQ key registration with proof of possession | `scripts/drill/register-pqc.ts` | EVIDENCE 58, 74, 98 |
 | Scoped EVM windows | `packages/exit-relayer/src/relayer.ts` (`openWindow`), `scripts/evm/receipt-verifier.ts` | EVIDENCE 79, 103, 107, 111 |
