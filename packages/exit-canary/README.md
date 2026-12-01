@@ -2,7 +2,7 @@
 
 One small instant exit a day, of its own money, from its own key, so the whole exit path is exercised every day and not only when we run a demo: both watchtowers' ML-DSA-87 attestations, the relayer's `front()`, and after finality the execution on L1 and the `sweep()` that repays the vault. Each run lands in the vault's public history, so it shows up on the [Exits page](https://vigil-pq.up.railway.app/#/exits) ledger and in `docs/exits-metrics.json`.
 
-**Status: not yet exercised.** This package is code only. No canary key exists and no canary exit has been posted. It sends nothing until the team creates its keys, funds them and runs it with `--broadcast` (below).
+**Status: live since 29 Nov 2026.** Its L1 account, `qor16l5qdrzskkwuu09hpxpre7yk2tma78z7pnjx03`, was funded with 3 QOR, registered its ML-DSA-87 key and got a 1 QOR L2 deposit on 28 Nov (EVIDENCE 154 to 156). It runs as the Railway cron `exit-canary` at 11:20 UTC daily. Its first three runs, on 29 Nov, 30 Nov and 1 Dec, were each fronted 25.1 to 33.9 s after the post, with nobody in the loop, and repaid after finality (EVIDENCE 172 to 180).
 
 ## What one run does
 
@@ -46,8 +46,8 @@ One file can hold both: the `.env.exit-canary` that `new-account.ts` writes, wit
 ## Budget
 
 - **At most 2 runs in any 24 hours, 0.05 QOR each.** Each run costs each watchtower one attestation post, within their own limits (12 posts a day, 4 claims a batch, never below their 5 QOR challenge reserve; `packages/qledger-watchtower/src/cli.ts`).
-- **Fees, estimated, not yet measured for the canary:** its own post of about 3.9 KB (a withdrawal of 3,794 bytes, like inbox entries 17 and 20, plus a 68-byte notice) should cost about 0.075 QOR; a keep-alive transfer post of about 3.8 KB cost 73,480 uqor (EVIDENCE 118). The relayer pays its windows, `front()`, execution and `sweep()` (about 0.13 QOR an exit, `packages/exit-relayer/src/main.ts`).
-- **Funding:** about 1 QOR on the L1 account covers two weeks of daily posts; the L2 account needs the sum of its withdrawals (0.02 QOR a day by default). Withdrawn money comes back to the L1 account.
+- **Fees, measured:** its own post (a 68-byte notice and a 3,794-byte withdrawal in one transaction) cost 92,846 to 92,855 uqor on its first three runs (EVIDENCE 172, 175 and 178), more than the 0.075 QOR estimated before it ran. Each run's `front()` returns 0.0199 QOR to it, so a run costs its L1 account about 0.073 QOR. The relayer pays its windows, `front()`, execution and `sweep()` (about 0.13 QOR an exit, `packages/exit-relayer/src/main.ts`).
+- **Funding:** about 1 QOR on the L1 account covers about 13 daily runs; the L2 account needs the sum of its withdrawals (0.02 QOR a day by default). Withdrawn money comes back to the L1 account.
 
 ## Hosting
 
@@ -59,4 +59,4 @@ To make it live, once the team has approved the key and the spend, give the job 
 sh -c 'umask 077 && printf "%s\n" "$EXIT_CANARY_KEY_FILE" > /tmp/canary.env && exec node --import tsx packages/exit-canary/src/main.ts --key /tmp/canary.env --broadcast'
 ```
 
-Then add the canary's L1 address to the README's testnet addresses and to the sentinel's `src/accounts.ts` (no EVM window, a balance floor).
+The live job is the Railway service `exit-canary`, with this start command and its key in the secret variable `EXIT_CANARY_KEY_FILE`; the service's build and cron settings were set in the Railway dashboard. Its L1 address is in the README's testnet addresses and in the sentinel's `src/accounts.ts` (no EVM window, a 0.5 QOR balance floor).

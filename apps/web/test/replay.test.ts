@@ -43,7 +43,11 @@ const fx = JSON.parse(readFileSync(join(here, "fixtures", "replay-vigil-pay-1.js
 };
 const env = { chainId: fx.chainId, rollupId: fx.rollupId };
 const archiveText = readFileSync(join(root, "data", "inbox", "vigil-pay-1.jsonl"), "utf8");
-const archive = parseArchive(archiveText, env);
+// The fixture was recorded at inbox head 28, when the committed archive held entries 1 to 27. The archive
+// has grown since (it is extended now and then, before the chain prunes entries), so these tests use its
+// first 27 rows: the ones the fixture's head and accumulator follow on from.
+const fullArchive = parseArchive(archiveText, env);
+const archive = fullArchive.slice(0, 27);
 const after = fx.entries.map((e) => ({ sequence: e.sequence, height: e.height, poster: e.poster, payload: hexToBytes(e.payloadHex) }));
 const entries: Entry[] = [...archive.map((r) => ({ sequence: r.sequence, height: r.height, poster: r.poster, payload: hexToBytes(r.payloadHex) })), ...after];
 
@@ -355,8 +359,10 @@ describe("the committed archive", () => {
     return after;
   };
 
-  it("holds entries 1 to 27, each chaining to the next", () => {
+  it("holds entries 1 to 27 (and any later ones), each chaining to the next", () => {
     expect(archive).toHaveLength(27);
+    expect(fullArchive.length).toBeGreaterThanOrEqual(27);
+    fullArchive.forEach((r, i) => expect(r.sequence).toBe(i + 1));
   });
 
   it("is used only when the chain's accumulator at the head vouches for it", async () => {

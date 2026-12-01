@@ -68,8 +68,8 @@ function inputs(withVaultCopy = true): Inputs {
 }
 
 describe("the inputs are the real attestations and anchors", () => {
-  it("finds batch 15's and batch 18's exits, each signed by both members, in quorum order", () => {
-    expect(exits.map((e) => [e.batchIndex, e.withdrawalIndex, e.entries])).toEqual([
+  it("finds batch 15's and batch 18's exits first, and every exit in the archive signed by both members, in quorum order", () => {
+    expect(exits.slice(0, 2).map((e) => [e.batchIndex, e.withdrawalIndex, e.entries])).toEqual([
       [15, 3, [19, 18]],
       [18, 4, [22, 21]],
     ]);

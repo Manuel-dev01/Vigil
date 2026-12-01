@@ -446,7 +446,7 @@ export function buildStrip(s: Omit<Snapshot, "strip">): StripItem[] {
       note: rounds.length
         ? `posted in the rollup's inbox by employer-1; a payment and its payslip cost about ${qorAbout(average(rounds.map((r) => BigInt(r.spentUqor!))))} in fees`
         : "posted in the rollup's inbox by employer-1",
-      source: `EVIDENCE 37, 115, 122; ${read}`,
+      source: `EVIDENCE 37, 115, 122, 137; ${read}`,
     },
   ];
 }
