@@ -9,6 +9,7 @@ export const ACCOUNTS: Account[] = [
   { name: "keel-b (standby sequencer)", qor1: "qor1qwker9qw2l4jpsudwkkkcrwnc9a29xpvw36gft", windowForbidden: true, minUqor: 3n * QOR },
   { name: "keep-alive poster", qor1: "qor12t0u9hrz2qnfmkrpp3k5u3s9mghsz9vdwkjd6l", windowForbidden: true, minUqor: QOR / 2n },
   { name: "employer-1 (payslips)", qor1: "qor1r74gzxy9u495j0jz9xl2gf69uy2gwxfa7l5pws", windowForbidden: true, minUqor: QOR / 5n },
+  { name: "exit-canary (one instant exit a day)", qor1: "qor16l5qdrzskkwuu09hpxpre7yk2tma78z7pnjx03", windowForbidden: true, minUqor: QOR / 2n },
   { name: "exit-relayer", qor1: "qor1vwqwy8nqj060e8ufdze7qlnsq7lsjaxsfhf8hn", windowForbidden: false, maxWindowSec: 600, minUqor: (QOR * 6n) / 10n },
   { name: "evm-deployer", qor1: "qor1qdf0xu8fvmp0uchhhdfcx7mq893h65jk8yfcp6", windowForbidden: false, maxWindowSec: 1800, minUqor: (QOR * 3n) / 10n },
 ];

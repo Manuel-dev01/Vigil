@@ -198,7 +198,7 @@ describe("payslips and the archive", () => {
   const sealed = (hex: string): boolean => isSealedEnvelope(Buffer.from(hex, "hex"));
 
   it("counts employer-1's sealed envelopes in the archive, and nobody else's", () => {
-    expect(sealedBy(archive, EMPLOYER, sealed)).toEqual([6, 24, 27]);
+    expect(sealedBy(archive, EMPLOYER, sealed)).toEqual([6, 24, 27, 32]);
     // The same envelope from another poster is not a Vigil payslip.
     const env = archive.find((e) => e.sequence === 6)!;
     expect(sealedBy([{ ...env, poster: "qor1kgvdpmv87386eyp7k577r55ttx9tf5m77jwygk" }], EMPLOYER, sealed)).toEqual([]);

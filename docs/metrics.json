@@ -3,37 +3,37 @@
   "rollupId": "vigil-pay-1",
   "chainId": "qorechain-diana",
   "asOf": {
-    "height": 10862210,
-    "time": "2026-11-27T17:42:17Z"
+    "height": 11099054,
+    "time": "2026-12-01T17:14:17Z"
   },
-  "requests": 34,
+  "requests": 76,
   "live": {
     "createdHeight": 10351825,
     "createdTime": "2026-11-19T02:53:21Z",
-    "days": 8
+    "days": 12
   },
   "archive": {
-    "entries": 27,
-    "head": 27,
+    "entries": 74,
+    "head": 74,
     "confirmedByChain": true,
-    "chainInboxEnd": 38
+    "chainInboxEnd": 74
   },
   "batches": {
-    "listed": 34,
-    "final": 26,
-    "pending": 8,
+    "listed": 62,
+    "final": 62,
+    "pending": 0,
     "rejectedListed": 0,
-    "latestIndex": 33,
-    "anchored": 33,
+    "latestIndex": 61,
+    "anchored": 61,
     "unanchoredFinal": [
       11
     ]
   },
   "anchors": {
-    "onChain": 33,
-    "verified": 33,
+    "onChain": 61,
+    "verified": 61,
     "failed": [],
-    "finalWithVerifiedAnchor": 25,
+    "finalWithVerifiedAnchor": 61,
     "attestedInSolidity": 25,
     "highestAttested": 25,
     "conflicts": 0
@@ -140,8 +140,12 @@
         "frontHeight": 10861586,
         "frontTime": "2026-11-27T17:27:31Z",
         "batchHeight": 10861569,
-        "batchFinal": false,
+        "batchFinal": true,
         "blocksAfterBatch": 17,
+        "postEntry": 33,
+        "postHeight": 10861563,
+        "postTime": "2026-11-27T17:26:58Z",
+        "postToPaidSeconds": 33,
         "secondsBeforeFinal": 3575
       },
       {
@@ -155,19 +159,223 @@
         "frontHeight": 10862205,
         "frontTime": "2026-11-27T17:42:09Z",
         "batchHeight": 10862193,
-        "batchFinal": false,
+        "batchFinal": true,
         "blocksAfterBatch": 12,
+        "postEntry": 36,
+        "postHeight": 10862187,
+        "postTime": "2026-11-27T17:41:44Z",
+        "postToPaidSeconds": 25,
+        "secondsBeforeFinal": 3583
+      },
+      {
+        "batchIndex": 34,
+        "withdrawalIndex": 7,
+        "payout": "0x7BaAa4638c10dFB64D6ae593C2f019782E7773E3",
+        "amountUqor": "100000",
+        "paidUqor": "99500",
+        "feeUqor": "500",
+        "frontTx": "0xf338dd5b922379e924d1f027f7869bb94455283a0f15c03cc4c2e2dc82697653",
+        "frontHeight": 10862349,
+        "frontTime": "2026-11-27T17:45:33Z",
+        "batchHeight": 10862334,
+        "batchFinal": true,
+        "blocksAfterBatch": 15,
+        "postEntry": 39,
+        "postHeight": 10862328,
+        "postTime": "2026-11-27T17:45:04Z",
+        "postToPaidSeconds": 29,
+        "secondsBeforeFinal": 3579
+      },
+      {
+        "batchIndex": 37,
+        "withdrawalIndex": 8,
+        "payout": "0x7BaAa4638c10dFB64D6ae593C2f019782E7773E3",
+        "amountUqor": "150000",
+        "paidUqor": "149250",
+        "feeUqor": "750",
+        "frontTx": "0x2fe907ee15ee54fbad86df865430bffb2efed0586d3ff1de24b426c4e55b2aca",
+        "frontHeight": 10862408,
+        "frontTime": "2026-11-27T17:46:58Z",
+        "batchHeight": 10862393,
+        "batchFinal": true,
+        "blocksAfterBatch": 15,
+        "postEntry": 42,
+        "postHeight": 10862388,
+        "postTime": "2026-11-27T17:46:29Z",
+        "postToPaidSeconds": 29,
+        "secondsBeforeFinal": 3578
+      },
+      {
+        "batchIndex": 41,
+        "withdrawalIndex": 9,
+        "payout": "0x7BaAa4638c10dFB64D6ae593C2f019782E7773E3",
+        "amountUqor": "200000",
+        "paidUqor": "199000",
+        "feeUqor": "1000",
+        "frontTx": "0xace9292d84c0b23f054000bb3078fa27fb8e9de4b7fd958f0c1806e127117dca",
+        "frontHeight": 10913741,
+        "frontTime": "2026-11-28T14:08:49Z",
+        "batchHeight": 10913730,
+        "batchFinal": true,
+        "blocksAfterBatch": 11,
+        "postEntry": 46,
+        "postHeight": 10913726,
+        "postTime": "2026-11-28T14:08:27Z",
+        "postToPaidSeconds": 22,
+        "secondsBeforeFinal": 3584
+      },
+      {
+        "batchIndex": 43,
+        "withdrawalIndex": 10,
+        "payout": "0x7BaAa4638c10dFB64D6ae593C2f019782E7773E3",
+        "amountUqor": "250000",
+        "paidUqor": "248750",
+        "feeUqor": "1250",
+        "frontTx": "0xf4bf07fb8f901c18183ac8e9e29c8ab27b5c613a7a80e9fc43094705928d76cc",
+        "frontHeight": 10913810,
+        "frontTime": "2026-11-28T14:10:27Z",
+        "batchHeight": 10913796,
+        "batchFinal": true,
+        "blocksAfterBatch": 14,
+        "postEntry": 49,
+        "postHeight": 10913790,
+        "postTime": "2026-11-28T14:09:58Z",
+        "postToPaidSeconds": 29,
+        "secondsBeforeFinal": 3580
+      },
+      {
+        "batchIndex": 46,
+        "withdrawalIndex": 11,
+        "payout": "0x7BaAa4638c10dFB64D6ae593C2f019782E7773E3",
+        "amountUqor": "300000",
+        "paidUqor": "298500",
+        "feeUqor": "1500",
+        "frontTx": "0xebf8f604a10ca0fb1bc9aa77db112fb819f860d70b1e7e89c077b7554a7ae5e6",
+        "frontHeight": 10913864,
+        "frontTime": "2026-11-28T14:11:45Z",
+        "batchHeight": 10913854,
+        "batchFinal": true,
+        "blocksAfterBatch": 10,
+        "postEntry": 52,
+        "postHeight": 10913849,
+        "postTime": "2026-11-28T14:11:23Z",
+        "postToPaidSeconds": 22,
+        "secondsBeforeFinal": 3585
+      },
+      {
+        "batchIndex": 50,
+        "withdrawalIndex": 12,
+        "payout": "0xD7E8068C50B59DCe3cB709823cf89652f7dF1C5e",
+        "amountUqor": "20000",
+        "paidUqor": "19900",
+        "feeUqor": "100",
+        "frontTx": "0x4fa1a7303b229956ae8f7b5fdf02721188c3e50be19e980617e14f4f25d2dca6",
+        "frontHeight": 10966437,
+        "frontTime": "2026-11-29T11:23:49Z",
+        "batchHeight": 10966420,
+        "batchFinal": true,
+        "blocksAfterBatch": 17,
+        "postEntry": 57,
+        "postHeight": 10966414,
+        "postTime": "2026-11-29T11:23:15Z",
+        "postToPaidSeconds": 34,
+        "secondsBeforeFinal": 3575
+      },
+      {
+        "batchIndex": 52,
+        "withdrawalIndex": 13,
+        "payout": "0x7BaAa4638c10dFB64D6ae593C2f019782E7773E3",
+        "amountUqor": "350000",
+        "paidUqor": "348250",
+        "feeUqor": "1750",
+        "frontTx": "0x42c6c3b32622b8b23f9f7859c9f4600cec129b1178ac32b4191f335597a42c6f",
+        "frontHeight": 10973293,
+        "frontTime": "2026-11-29T14:11:34Z",
+        "batchHeight": 10973282,
+        "batchFinal": true,
+        "blocksAfterBatch": 11,
+        "postEntry": 60,
+        "postHeight": 10973276,
+        "postTime": "2026-11-29T14:11:09Z",
+        "postToPaidSeconds": 25,
+        "secondsBeforeFinal": 3584
+      },
+      {
+        "batchIndex": 55,
+        "withdrawalIndex": 14,
+        "payout": "0x7BaAa4638c10dFB64D6ae593C2f019782E7773E3",
+        "amountUqor": "400000",
+        "paidUqor": "398000",
+        "feeUqor": "2000",
+        "frontTx": "0xfed4b304fdc7b1ada8e4905a35789232e0380ce147428641ddff2b5f725767fb",
+        "frontHeight": 10973375,
+        "frontTime": "2026-11-29T14:13:37Z",
+        "batchHeight": 10973363,
+        "batchFinal": true,
+        "blocksAfterBatch": 12,
+        "postEntry": 63,
+        "postHeight": 10973359,
+        "postTime": "2026-11-29T14:13:13Z",
+        "postToPaidSeconds": 24,
+        "secondsBeforeFinal": 3582
+      },
+      {
+        "batchIndex": 57,
+        "withdrawalIndex": 15,
+        "payout": "0xD7E8068C50B59DCe3cB709823cf89652f7dF1C5e",
+        "amountUqor": "20000",
+        "paidUqor": "19900",
+        "feeUqor": "100",
+        "frontTx": "0xbd696fe2a0f257a3ceb79ff739499cd2aef4b90c85eb0fdf809e964e5d16150c",
+        "frontHeight": 11025544,
+        "frontTime": "2026-11-30T11:24:08Z",
+        "batchHeight": 11025532,
+        "batchFinal": true,
+        "blocksAfterBatch": 12,
+        "postEntry": 67,
+        "postHeight": 11025526,
+        "postTime": "2026-11-30T11:23:42Z",
+        "postToPaidSeconds": 26,
+        "secondsBeforeFinal": 3582
+      },
+      {
+        "batchIndex": 60,
+        "withdrawalIndex": 16,
+        "payout": "0xD7E8068C50B59DCe3cB709823cf89652f7dF1C5e",
+        "amountUqor": "20000",
+        "paidUqor": "19900",
+        "feeUqor": "100",
+        "frontTx": "0xd62970577a9c55310fc8eeddc8874df0860adb48ef10993185bf83e6d2c37b1d",
+        "frontHeight": 11084711,
+        "frontTime": "2026-12-01T11:24:13Z",
+        "batchHeight": 11084699,
+        "batchFinal": true,
+        "blocksAfterBatch": 12,
+        "postEntry": 72,
+        "postHeight": 11084694,
+        "postTime": "2026-12-01T11:23:48Z",
+        "postToPaidSeconds": 25,
         "secondsBeforeFinal": 3583
       }
     ],
-    "frontedUqor": "750000",
-    "owedUqor": "550000",
-    "repaidPercent": 26.6,
+    "frontedUqor": "2560000",
+    "owedUqor": "0",
+    "repaidPercent": 100,
     "searchedBatches": [
       15,
       18,
       29,
-      32
+      32,
+      34,
+      37,
+      41,
+      43,
+      46,
+      50,
+      52,
+      55,
+      57,
+      60
     ]
   },
   "payslips": {
@@ -175,7 +383,8 @@
     "sealedEntries": [
       6,
       24,
-      27
+      27,
+      32
     ],
     "rounds": [
       {
@@ -221,22 +430,22 @@
   },
   "strip": [
     {
-      "value": "8 days",
+      "value": "12 days",
       "label": "live on testnet",
       "note": "vigil-pay-1 created at block 10,351,825, 19 Nov 2026",
-      "source": "EVIDENCE 13; chain read 27 Nov 2026"
+      "source": "EVIDENCE 13; chain read 1 Dec 2026"
     },
     {
-      "value": "33 of 33",
+      "value": "61 of 61",
       "label": "anchors verify (ML-DSA-87)",
-      "note": "checked against the creator's key as the node reports it; 25 final batches carry their own verified anchor",
-      "source": "chain read 27 Nov 2026"
+      "note": "checked against the creator's key as the node reports it; 61 final batches carry their own verified anchor",
+      "source": "chain read 1 Dec 2026"
     },
     {
       "value": "25",
       "label": "anchors verified in Solidity",
       "note": "recorded by SettlementReceiptVerifier through pqcVerify, through layer height 25; 0 conflicts",
-      "source": "EVIDENCE 62, 63, 80, 112, 125; chain read 27 Nov 2026"
+      "source": "EVIDENCE 62, 63, 80, 112, 125; chain read 1 Dec 2026"
     },
     {
       "value": "1 block",
@@ -245,16 +454,16 @@
       "source": "EVIDENCE 54, 55"
     },
     {
-      "value": "4 instant exits",
+      "value": "14 instant exits",
       "label": "paid before finality",
-      "note": "a small sample (n = 4); the fastest was paid 23 s after its withdrawal was posted; every exit whose batch is final is repaid; 0.55 QOR is owed on 2 exits whose batch is not final yet",
-      "source": "EVIDENCE 91, 104; chain read 27 Nov 2026"
+      "note": "a small sample (n = 14); the fastest was paid 22 s after its withdrawal was posted; the vault is fully repaid",
+      "source": "EVIDENCE 91, 104; chain read 1 Dec 2026"
     },
     {
-      "value": "3",
+      "value": "4",
       "label": "payslips sealed with ML-KEM-1024",
       "note": "posted in the rollup's inbox by employer-1; a payment and its payslip cost about 0.26 QOR in fees",
-      "source": "EVIDENCE 37, 115, 122; chain read 27 Nov 2026"
+      "source": "EVIDENCE 37, 115, 122, 137; chain read 1 Dec 2026"
     }
   ]
 }
