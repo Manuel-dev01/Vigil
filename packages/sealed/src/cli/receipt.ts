@@ -39,9 +39,11 @@ if (argv[0] === "build") {
 } else if (argv[0] === "verify") {
   const file = argValue(argv, "--file");
   if (!file) fail("usage: receipt.ts verify --file <receipt.json> [--payload <hex file>] [--live]");
-  const r = JSON.parse(readFileSync(file, "utf8")) as DataReceipt;
+  // pnpm runs this from packages/sealed; resolve a relative path from where the command was typed.
+  const base = process.env["INIT_CWD"] ?? process.cwd();
+  const r = JSON.parse(readFileSync(resolve(base, file), "utf8")) as DataReceipt;
   const payloadPath = argValue(argv, "--payload");
-  const payload = payloadPath ? hexToBytes(readFileSync(payloadPath, "utf8").trim()) : undefined;
+  const payload = payloadPath ? hexToBytes(readFileSync(resolve(base, payloadPath), "utf8").trim()) : undefined;
   let ok = report(r, payload);
   if (argv.includes("--live")) {
     const live = await checkDataReceiptOnChain(rest, r);
